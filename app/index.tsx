@@ -96,28 +96,28 @@ export default function HomeScreen() {
     setModalVisible(true);
   };
 
-  const handleDelete = (id: number) => {
-    Alert.alert(
-      "Xác nhận",
-      "Bạn có chắc muốn xóa khoản chi tiêu này?",
-      [
-        { text: "Hủy", style: "cancel" },
-        {
-          text: "Xóa",
-          style: "destructive",
-          onPress: async () => {
-            try {
-              await dbHelpers.deleteExpense(id);
-              await fetchExpenses();
-              await fetchTotal();
-            } catch (error) {
-              Alert.alert("Lỗi", "Không thể xóa khoản chi tiêu");
-            }
-          }
-        }
-      ]
-    );
-  };
+  // const handleDelete = (id: number) => {
+  //   Alert.alert(
+  //     "Xác nhận",
+  //     "Bạn có chắc muốn xóa khoản chi tiêu này?",
+  //     [
+  //       { text: "Hủy", style: "cancel" },
+  //       {
+  //         text: "Xóa",
+  //         style: "destructive",
+  //         onPress: async () => {
+  //           try {
+  //             await dbHelpers.deleteExpense(id);
+  //             await fetchExpenses();
+  //             await fetchTotal();
+  //           } catch (error) {
+  //             Alert.alert("Lỗi", "Không thể xóa khoản chi tiêu");
+  //           }
+  //         }
+  //       }
+  //     ]
+  //   );
+  // };
 
   const togglePaid = async (item: any) => {
     try {
@@ -455,3 +455,4 @@ const styles = StyleSheet.create({
     fontSize: 16
   }
 });
+zxcvbmn,m.ncvxzdfcxvcbvmbnnfgdsdghjgfsd
