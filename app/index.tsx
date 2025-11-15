@@ -1,22 +1,18 @@
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
 import db, { initDB } from '../db';
 
 export default function HomeScreen() {
   const [ready, setReady] = useState(false);
-  const [rows, setRows] = useState([]);
+  const [expenses, setExpenses] = useState<any[]>([]);
 
   useEffect(() => {
     async function load() {
       try {
-        // Tạo bảng + seed nếu cần
         await initDB();
 
-        // Lấy dữ liệu expenses
-        const data: any = await db.getAllAsync("SELECT * FROM expenses");
-        console.log("Expenses:", data);
-
-        setRows(data);
+        const data: any = await db.getAllAsync("SELECT * FROM expenses ORDER BY created_at DESC");
+        setExpenses(data);
         setReady(true);
       } catch (e) {
         console.log("Error loading DB:", e);
@@ -35,20 +31,33 @@ export default function HomeScreen() {
     );
   }
 
+  const renderItem = ({ item }: { item: any }) => (
+    <View style={styles.item}>
+      <Text style={styles.itemText}>{item.title} - {formatAmount(item.amount)}</Text>
+      <Text style={styles.category}>{item.category || 'Khác'}</Text>
+      <Text style={{ color: item.paid ? 'green' : 'red' }}>
+        {item.paid ? 'Paid' : 'Unpaid'}
+      </Text>
+    </View>
+  );
+
+  const formatAmount = (amount: number) => {
+    // format 30000 -> "30.000₫"
+    return amount.toLocaleString('vi-VN') + '₫';
+  };
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Expense Notes</Text>
 
-      {rows.length === 0 ? (
-        <Text>No data found</Text>
+      {expenses.length === 0 ? (
+        <Text style={styles.emptyText}>Chưa có khoản chi tiêu nào.</Text>
       ) : (
-        rows.map((item: any) => (
-          <View key={item.id} style={styles.item}>
-            <Text style={styles.itemText}>
-              {item.title} - {item.amount}₫
-            </Text>
-          </View>
-        ))
+        <FlatList
+          data={expenses}
+          keyExtractor={(item) => item.id.toString()}
+          renderItem={renderItem}
+        />
       )}
     </View>
   );
@@ -77,6 +86,17 @@ const styles = StyleSheet.create({
     borderRadius: 6
   },
   itemText: {
-    fontSize: 16
+    fontSize: 16,
+    fontWeight: '500'
+  },
+  category: {
+    fontSize: 14,
+    color: '#666'
+  },
+  emptyText: {
+    textAlign: 'center',
+    marginTop: 50,
+    fontSize: 16,
+    color: '#888'
   }
 });
