@@ -133,20 +133,20 @@ export default function HomeScreen() {
     return amount.toLocaleString('vi-VN') + '₫';
   };
 
-  // const renderItem = ({ item }: { item: any }) => (
-  //   <View style={styles.item}>
-  //     <View style={styles.itemHeader}>
-  //       <View style={{ flex: 1 }}>
-  //         <Text style={styles.itemText}>{item.title}</Text>
-  //         <Text style={styles.amount}>{formatAmount(item.amount)}</Text>
-  //         <Text style={styles.category}>{item.category || 'Khác'}</Text>
-  //       </View>
-  //       <TouchableOpacity onPress={() => togglePaid(item)}>
-  //         <View style={[styles.badge, item.paid ? styles.badgePaid : styles.badgeUnpaid]}>
-  //           <Text style={styles.badgeText}>{item.paid ? 'Đã trả' : 'Chưa trả'}</Text>
-  //         </View>
-  //       </TouchableOpacity>
-  //     </View>
+  const renderItem = ({ item }: { item: any }) => (
+    <View style={styles.item}>
+      <View style={styles.itemHeader}>
+        <View style={{ flex: 1 }}>
+          <Text style={styles.itemText}>{item.title}</Text>
+          <Text style={styles.amount}>{formatAmount(item.amount)}</Text>
+          <Text style={styles.category}>{item.category || 'Khác'}</Text>
+        </View>
+        <TouchableOpacity onPress={() => togglePaid(item)}>
+          <View style={[styles.badge, item.paid ? styles.badgePaid : styles.badgeUnpaid]}>
+            <Text style={styles.badgeText}>{item.paid ? 'Đã trả' : 'Chưa trả'}</Text>
+          </View>
+        </TouchableOpacity>
+      </View>
       
       <View style={styles.itemActions}>
         <TouchableOpacity style={styles.editButton} onPress={() => handleEdit(item)}>

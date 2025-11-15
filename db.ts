@@ -101,20 +101,20 @@ export const dbHelpers = {
     }
   },
 
-  // Cập nhật expense
-  async updateExpense(id: number, title: string, amount: number, category: string = '') {
-    try {
-      await db.runAsync(
-        `UPDATE expenses SET title = ?, amount = ?, category = ? WHERE id = ?`,
-        [title, amount, category, id]
-      );
-      console.log("✅ Expense updated:", id);
-      return true;
-    } catch (error) {
-      console.log("❌ Update expense error:", error);
-      throw error;
-    }
-  },
+//   // Cập nhật expense
+//   async updateExpense(id: number, title: string, amount: number, category: string = '') {
+//     try {
+//       await db.runAsync(
+//         `UPDATE expenses SET title = ?, amount = ?, category = ? WHERE id = ?`,
+//         [title, amount, category, id]
+//       );
+//       console.log("✅ Expense updated:", id);
+//       return true;
+//     } catch (error) {
+//       console.log("❌ Update expense error:", error);
+//       throw error;
+//     }
+//   },
 
   // Toggle paid status
   async togglePaid(id: number, currentPaidStatus: number) {
